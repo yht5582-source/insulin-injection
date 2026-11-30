@@ -19,6 +19,104 @@
 <section id="quiz" class="panel" role="tabpanel" aria-labelledby="tab-quiz" hidden><h2>40 題測驗：基礎 15＋高階 20＋加護病房 5。</h2><div class="card"><p>每題四選一，附判斷理由與來源。基礎題練安全操作；高階題為多線索臨床情境，每個錯誤選項都有部分道理，需判斷優先順序與安全性。可切換題組，已作答內容會保留至本頁關閉。</p><div class="quizSummary"><strong id="quizScore" aria-live="polite"></strong><p id="quizFirstScore" class="small muted" style="margin-bottom:0"></p></div><div class="quizFilters"><label>題目難度<select id="quizLevel"><option value="all">全部 40 題</option><option value="basic">基礎 15 題</option><option value="advanced">高階 20 題</option><option value="icu">加護病房 5 題</option></select></label><label>作答狀態<select id="quizState"><option value="all">全部狀態</option><option value="unanswered">尚未作答</option><option value="wrong">目前答錯</option></select></label><button id="resetQuiz">清除作答、重新測驗</button></div><p id="quizFilterCount" class="small muted" aria-live="polite"></p><div id="questions"></div></div></section>
 <section id="mindmap" class="panel" role="tabpanel" aria-labelledby="tab-mindmap" hidden><h2>把選藥、注射與風險連成一張心智圖。</h2><p class="muted">點擊每個節點標題展開或收合；展開狀態會保留，不會跳回其他頁面。</p><div class="btnrow"><button id="expandMap">全部展開</button><button id="collapseMap">全部收合</button></div><div class="mapRoot">安全的胰島素治療與注射</div><div id="mindmapTree" class="mapGrid"></div><p class="ref">心智圖整合 [R1]、[R2]、[R3a]、[R3b]、[R4]、[R6]、[R7]、[R8]、[R10]、[R11]、[R12]、[R13]、[R14]。學習記憶點須配合實際處方與仿單。</p></section>
 <section id="review" class="panel" role="tabpanel" aria-labelledby="tab-review" hidden><h2>先檢核指引，再轉成可操作的教學。</h2><div class="card"><p>主要依據您提供的《2026 臺灣糖尿病注射藥物注射指引》（中華民國糖尿病衛教學會，2026 年 10 月，84 頁 PDF）。以下使用<b>書內印刷頁碼</b>，通常比 PDF 檔頁碼少 1。這是教學轉譯檢核，不代表學會正式勘誤；原 PDF 保留不變。</p><div class="tableScroll"><table><thead><tr><th>位置／疑義</th><th>檢核判斷</th><th>本工具採用方式</th></tr></thead><tbody id="auditRows"></tbody></table></div><p class="notice">尚未逐一核對所有台灣商品的最新版仿單與所有參考文獻 DOI；因此不把原表全部藥動學數字、保存天數及固定劑量調整規則直接轉為建議。</p><h3 style="margin-top:25px">來源與適用界線</h3><div id="references"></div><p class="small muted">內容檢核日期：2026-11-08。圖像為原創教學示意，非解剖比例圖。範例與測驗不含病人識別資料；輸入、答案與練習僅存在本頁記憶體，重新整理即清除。</p><button id="downloadReview">下載內容檢核摘要</button></div></section>
+
+<style>
+#sdoh-care-v1{box-sizing:border-box;grid-column:1/-1;max-width:1120px;margin:1rem auto;padding:.6rem 1rem;text-align:left;font:inherit}
+#sdoh-care-v1 [data-open],#sdoh-care-v1 dialog button{cursor:pointer;min-height:44px;border-radius:.6rem;border:1px solid #126453;padding:.45rem .8rem;background:#eaf7f1;color:#124e3f;font:inherit;font-weight:700;white-space:normal}
+#sdoh-care-v1 dialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(700px,calc(100vw - 24px));max-height:calc(100dvh - 28px);padding:clamp(.8rem,3vw,1.4rem);overflow:auto;border:1px solid #a6c7bc;border-radius:1rem;background:#fff;color:#172f29;font:16px/1.55 system-ui,sans-serif;text-align:left}
+#sdoh-care-v1 dialog::backdrop{background:#11261ed0}
+#sdoh-care-v1 dialog :is(h2,h3,p){color:inherit;margin:.3em 0 .6em}
+#sdoh-care-v1 dialog h2{font-size:1.25rem}
+#sdoh-care-v1 dialog h3{font-size:1.05rem}
+#sdoh-care-v1 dialog small{display:block;color:#3d5950}
+#sdoh-care-v1 [data-grid]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+#sdoh-care-v1 dialog label{display:block;padding:.5rem;color:#172f29;font-weight:600;min-width:0}
+#sdoh-care-v1 dialog select{display:block;width:100%;min-width:0;min-height:44px;border:1px solid #8daaa0;border-radius:.45rem;padding:.35rem;margin:.2rem 0 0;color:#172f29;background:#fff;font:inherit}
+#sdoh-care-v1 [data-result]:not([hidden]){background:#f0f8f4;border-left:4px solid #398874;padding:.6rem;margin:.6rem 0}
+#sdoh-care-v1 [data-result][hidden]{display:none!important}
+#sdoh-care-v1 [data-actions]{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+#sdoh-care-v1 a{color:#145b4d;text-decoration:underline}
+#sdoh-care-v1 :focus-visible{outline:3px solid #006bbb;outline-offset:3px}
+@media(max-width:520px){#sdoh-care-v1 [data-grid]{grid-template-columns:1fr}}
+@media print{#sdoh-care-v1{display:none!important}}
+</style>
+<div id="sdoh-care-v1" class="no-print">
+<button type="button" data-open aria-haspopup="dialog" aria-controls="sdoh-care-dialog">SDOH · 胰島素｜在家安全執行的條件</button>
+<dialog id="sdoh-care-dialog" aria-labelledby="sdoh-care-title" aria-describedby="sdoh-care-intro">
+<h2 id="sdoh-care-title">胰島素｜在家安全執行的條件</h2>
+<p id="sdoh-care-intro">核對能否持續取得胰島素、針具及血糖用品，能否安全保存，以及用餐不規律時是否知道如何求助。此處不提供劑量調整或通用保存溫度。</p>
+<p><small>先取得同意，可以跳過任何問題。這是談話提示，不是量表；不填姓名、病歷號等資料。不儲存、不上傳，關閉即清除。</small></p>
+<h3>1　先問有哪些生活障礙</h3>
+<div data-grid><label>胰島素與針具的保存<small>居住處能安全放胰島素與針具嗎？輪班、移動或炎熱時怎麼保存？</small><select data-need="housing" data-label="胰島素與針具的保存" data-action="請藥師依實際產品核對保存與攜帶方式，和衛教師確認耗材取得與使用；若中斷治療，及早聯絡團隊。"><option value="">未評估</option><option value="no">目前無此障礙</option><option value="need">有障礙，願意討論</option><option value="unknown">待確認</option><option value="decline">暫不回答</option></select></label>
+<label>費用、領藥與耗材<small>近來有沒有因費用、領藥或耗材不易取得，而中斷治療或監測？</small><select data-need="cost" data-label="費用、領藥與耗材" data-action="請藥師、衛教師或社工核對領取、費用與可行的替代安排；不要自行停藥。"><option value="">未評估</option><option value="no">目前無此障礙</option><option value="need">有障礙，願意討論</option><option value="unknown">待確認</option><option value="decline">暫不回答</option></select></label>
+<label>食物與備餐<small>最近有沒有因為費用、採買或備餐困難，無法吃到足夠、合適的食物？</small><select data-need="food" data-label="食物與備餐" data-action="先請營養師一起訂出負擔得起的飲食方案；有需要且經同意，再由社工核對供餐、共餐或食物援助。"><option value="">未評估</option><option value="no">目前無此障礙</option><option value="need">有障礙，願意討論</option><option value="unknown">待確認</option><option value="decline">暫不回答</option></select></label>
+<label>交通、工作與照顧<small>交通、輪班或照顧家人，有沒有讓回診、檢查或用餐變得困難？</small><select data-need="travel" data-label="交通、工作與照顧" data-action="由衛教師／個管師協調可行的時段與回診安排，必要時請社工確認接送或照顧資源。"><option value="">未評估</option><option value="no">目前無此障礙</option><option value="need">有障礙，願意討論</option><option value="unknown">待確認</option><option value="decline">暫不回答</option></select></label>
+<label>家人、社區與語言支持<small>需要幫忙時，有沒有可聯絡的人？需要翻譯、陪同或病友支持嗎？</small><select data-need="support" data-label="家人、社區與語言支持" data-action="經本人同意再邀請支持者，或連結翻譯、衛教及病友支持資源。"><option value="">未評估</option><option value="no">目前無此障礙</option><option value="need">有障礙，願意討論</option><option value="unknown">待確認</option><option value="decline">暫不回答</option></select></label>
+<label>數位與衛教可近性<small>手機、網路、閱讀、語言或操作，會不會讓您無法使用工具或收到通知？</small><select data-need="digital" data-label="數位與衛教可近性" data-action="由衛教師示範，再請病人用自己的話或實際操作回示；可一起安排電話、紙本或不依賴手機的支持。"><option value="">未評估</option><option value="no">目前無此障礙</option><option value="need">有障礙，願意討論</option><option value="unknown">待確認</option><option value="decline">暫不回答</option></select></label></div>
+<p data-message role="status"></p>
+<h3>2　選一項優先處理</h3>
+<label>病人想先處理的障礙<select data-priority><option value="">請與病人共同選一項</option></select></label>
+<div data-result hidden>
+<h3>3　安排任務，回頭確認有沒有接上</h3>
+<p data-action></p>
+<p><small>先核對資源服務範圍、資格、費用及名額；經病人同意才轉介。本頁不會代送轉介。正式紀錄請另依院內流程。</small></p>
+<div data-grid>
+<label>追蹤負責角色<select data-role><option value="">待確認</option><option>醫師</option><option>護理師／衛教師</option><option>個案管理師</option><option>營養師</option><option>社工師</option><option>藥師</option><option>轉介窗口</option></select></label>
+<label>目前狀態<select data-status><option value="">尚未記錄</option><option>已討論，尚未決定</option><option>同意，待轉介</option><option>已轉介，待回覆</option><option>已確認接上資源</option><option>未接上，需重新協調</option><option>病人暫不接受</option></select></label>
+<label>何時追蹤<select data-follow><option value="">待安排</option><option>本次就診／出院前</option><option>一週內聯繫</option><option>下次回診</option><option>另依團隊安排</option></select></label>
+</div>
+<p data-preview role="status"></p>
+</div>
+<p><small>參考：<a href="https://doi.org/10.2337/dc26-s001" target="_blank" rel="noopener noreferrer">ADA 2026 第 1.7 條</a>。本模組不取代臨床判斷，也不是健保資格或緊急處置工具。</small></p>
+<div data-actions><button type="button" data-clear>清除本次評估</button><button type="button" data-close autofocus>關閉</button></div>
+</dialog>
+</div>
+<script>
+(() => {
+  const root=document.getElementById('sdoh-care-v1');
+  const dialog=root.querySelector('dialog');
+  const questions=[...dialog.querySelectorAll('[data-need]')];
+  const priority=dialog.querySelector('[data-priority]');
+  const role=dialog.querySelector('[data-role]');
+  const status=dialog.querySelector('[data-status]');
+  const follow=dialog.querySelector('[data-follow]');
+  const result=dialog.querySelector('[data-result]');
+  const action=dialog.querySelector('[data-action]');
+  const preview=dialog.querySelector('[data-preview]');
+  const msg=dialog.querySelector('[data-message]');
+  let lastPriority='';
+  const render=() => {
+    const previously=priority.value;
+    priority.replaceChildren(new Option('請與病人共同選一項',''));
+    for(const q of questions) if(q.value==='need') priority.add(new Option(q.dataset.label,q.dataset.need));
+    if([...priority.options].some(o=>o.value===previously)) priority.value=previously;
+    if(lastPriority!==priority.value) for(const el of [role,status,follow]) el.selectedIndex=0;
+    lastPriority=priority.value;
+    const selected=questions.find(q=>q.dataset.need===priority.value);
+    action.textContent=selected?.dataset.action||'';
+    result.hidden=!selected;
+    msg.textContent=questions.every(q=>q.value==='')?'尚未評估；未回答不代表沒有障礙。':
+      (questions.some(q=>q.value==='need')?'已辨識可討論的障礙；請與病人共同選一項。':
+      (questions.every(q=>q.value==='no')?'這次未辨識到上述障礙；如情況改變可再詢問。':'目前未標示有障礙；未評估、待確認或暫不回答不能視為沒有障礙。'));
+    preview.textContent=selected?'優先事項：'+selected.dataset.label+'；負責角色：'+(role.value||'待確認')+'；轉介進度：'+(status.value||'尚未記錄')+'；追蹤：'+(follow.value||'待安排')+'。':'';
+  };
+  const reset=() => {
+    for(const el of [...questions,priority,role,status,follow]) el.selectedIndex=0;
+    render();
+  };
+  root.querySelector('[data-open]').addEventListener('click',e=>{e.stopPropagation();reset();dialog.showModal();});
+  dialog.addEventListener('click', e=> {
+    e.stopPropagation();
+    if(e.target.closest('[data-close]')) {reset();dialog.close();}
+    if(e.target.closest('[data-clear]')) reset();
+  });
+  dialog.addEventListener('input',e=>e.stopPropagation());
+  dialog.addEventListener('change',e=>{e.stopPropagation();render();});
+  dialog.addEventListener('close',reset);
+  window.addEventListener('pagehide',()=>{reset();if(dialog.open)dialog.close();});
+  reset();
+})();
+</script>
 </main><footer>胰島素選擇與正確注射學習室 v1.8 · 2026-11-08<br>27 例示範病例（含透析 5、住院 4、加護病房 5）・基礎 15＋高階 20＋加護病房 5 題・可收合心智圖<br>學習完成後，請帶自己的注射筆至衛教門診，讓醫護人員觀察一次完整操作。</footer>
 <script>
 'use strict';
